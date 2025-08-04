@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style> 
+ 
+ body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #8360c3, #2ebf91);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+ 
+.container {
+    background-color: #1e293b;
+    padding: 30px 50px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.clockHolder {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.timeHolder .timeOptions {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 24px;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.timeHolder .timeOptions i:hover {
+    color: #38bdf8;
+    transform: scale(1.2);
+    transition: all 0.3s ease-in-out;
+}
+
+.mainDiv {
+    font-size: 48px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #facc15;
+}
+</style>
+
+
+<body>
+    <div class="container">
+        <div class="clockHolder">
+            <div class="timeHolder">
+                <div class="timeOptions">
+                    <i class="fas fa-clock" data-title="Time"></i>
+                    <i class="fas fa-stopwatch" data-title="StopWatch"></i>
+                    <i class="far fa-clock" data-title="CountDown"></i>
+                </div>
+                <div class="mainDiv">
+                    <p id="clock"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const currentTime=() =>{
+            let curTime=new Date().toLocaleTimeString();
+            document.getElementById('clock').innerText=curTime;
+        };
+        currentTime();
+       const intercalId= setInterval(()=>{
+            currentTime();
+        },1000);
+        setTimeout(()=> clearInterval(intercalId),5000);
+    </script>
+</body>
+</html>
